@@ -1,16 +1,16 @@
-# Product Manager Portfolio Template：用自己的 Agent，把经历变成可发布的作品集
+# Product Manager Portfolio Template：把「我负责」写成可追问的项目案例
 
-面向**产品经理、AI 产品经理与产品运营**的开源作品集生成系统。它不是在线简历编辑器，而是一套给你自己的 Agent 使用的方法、四种展示模板和本地检查工具：从材料盘点、关键追问和三个案例精选，到证据审计、隐私检查、静态网站生成与 GitHub Pages 发布。
+**「我负责新手引导优化，效果不错。」如果面试官再问一句，你会拿出什么证据？**
 
-> Open-source **product manager portfolio template** and **operations portfolio generator** with Agent-guided case studies, evidence review, privacy checks, four narrative layouts, and a deployable Next.js static site.
+[**在线 Demo：试一次改写对比 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/#instant-diagnostic)　[查看作品集成品](https://haimuhaimu.github.io/strategy-product-portfolio-template/#projects)
 
-| 适合谁 | 最终得到什么 | 与普通作品集模板的区别 |
-| --- | --- | --- |
-| 产品经理、AI / 策略 / 增长产品、产品运营、策略 / 增长运营 | 3 个代表案例 + 可检查的数据文件 + 可部署网站 | 不只换皮：Agent 帮你选项目、补证据、查隐私，再匹配叙事结构 |
+点「看改写示例」，从一句空泛的描述看到改写前后多了哪些证据。也可以粘贴一段脱敏经历，改一句再测。**无需登录、安装或 API Key，诊断在浏览器本地完成。**
 
-[**先诊断一段经历 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/#instant-diagnostic) · [**查看社区案例 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/showcase/) · [**本地准备 Showcase 投稿 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/launchpad/showcase/) · [**用 Agent 开始制作 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/start/) · [**检查并下载作品集 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/launchpad/) · [**比较四种模板 →**](https://haimuhaimu.github.io/strategy-product-portfolio-template/templates/)
+给产品经理、AI 产品经理和运营的开源模板。准备好后，用自己的 Agent 选出三个案例，做证据审计和隐私检查，再生成可部署的网站。
 
-⭐ [**给项目一个 GitHub Star**](https://github.com/haimuhaimu/strategy-product-portfolio-template) · 🤝 [**查看贡献指南**](https://github.com/haimuhaimu/strategy-product-portfolio-template/blob/main/CONTRIBUTING.md) · 🖼️ [**提交你的 Showcase**](https://github.com/haimuhaimu/strategy-product-portfolio-template/issues/new?template=showcase.yml)
+> Building a product or operations portfolio? Compare two drafts locally, then turn three case studies into a website with your own agent. The demo and evidence rules are in Chinese.
+
+[用 Agent 开始制作](https://haimuhaimu.github.io/strategy-product-portfolio-template/start/) · [检查并下载作品集](https://haimuhaimu.github.io/strategy-product-portfolio-template/launchpad/) · [比较四种模板](https://haimuhaimu.github.io/strategy-product-portfolio-template/templates/)
 
 ![产品经理与运营作品集模板：三个案例、证据快览与思考星图](public/images/portfolio-preview.png)
 
@@ -19,13 +19,23 @@
 [![Next.js 16.3](https://img.shields.io/badge/Next.js-16.3-000000?logo=next.js)](https://nextjs.org/)
 [![MIT License](https://img.shields.io/badge/License-MIT-d84b28.svg)](LICENSE)
 
+[查看社区案例](https://haimuhaimu.github.io/strategy-product-portfolio-template/showcase/) · [查看贡献指南](CONTRIBUTING.md) · [提交你的 Showcase](https://github.com/haimuhaimu/strategy-product-portfolio-template/issues/new?template=showcase.yml) · [给项目一个 GitHub Star](https://github.com/haimuhaimu/strategy-product-portfolio-template)
+
 ## 为什么不是普通 Portfolio Template
 
 大多数 portfolio template 解决的是“如何展示”；这个项目先解决“应该展示什么、凭什么相信”。Agent 会从原始材料中精选三个案例，区分事实、个人贡献和待补充信息，再根据证据类型选择 Atlas、Growth、Systems 或 AI Workflow。它既能用于产品经理与运营求职，也能承接 AI product manager portfolio 和 product case study 的证据表达，而不是退化为换配色的个人主页。
 
 核心闭环是：`材料盘点 → 单问题追问 → 三案例精选 → 证据与隐私检查 → 模板匹配 → GitHub Pages 发布`。整个过程不要求上传材料到服务端，也不会为填满页面而编造指标、职责或结果。[查看 portfolio-story-builder Agent 工作说明 →](skills/portfolio-story-builder/)
 
-## 先体验：诊断一段项目经历
+## 先体验：同样 2 分，为什么写法不同？
+
+用这段虚构经历试一下：「我负责新手引导优化，梳理了首次使用时遇到的主要问题。」
+
+1. 点「立即诊断证据」。这段只命中贡献边界，得 1/5。
+2. 末尾添上「做了访谈。」再点「复测并对比」，会多出方法证据，变成 2/5。
+3. 把「做了访谈。」换成「制作了原型。」再测。仍然是 2/5，但新增了资产证据，方法证据不再被识别。
+
+这里检查的是文字线索，不是项目质量。真实经历只写自己做过、确认能披露的事。换项目时点「清除对比，保留文字」。对比只用当前页面上次成功诊断的结构摘要，编辑后旧结果不可再分享，刷新清空。分享链接、PNG 和摘要仅针对本次诊断，不附带前稿或对比。
 
 打开[在线 Demo 的即时诊断](https://haimuhaimu.github.io/strategy-product-portfolio-template/#instant-diagnostic)，粘贴一段项目经历，即可在浏览器本地检查结果证据、口径、方法、资产和贡献边界。原文不会上传，输出只包含覆盖情况、常见隐私风险数量和最优先的补证据问题。诊断完成后可以一键复制可转发链接：链接只在 URL Fragment 中携带带版本号的安全白名单结果，不含原文、敏感命中或空泛表达详情，接收者打开即可看到结果并继续自测；也可以下载本地生成的 PNG 安全分享卡。
 

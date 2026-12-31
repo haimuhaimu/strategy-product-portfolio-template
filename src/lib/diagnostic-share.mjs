@@ -10,6 +10,8 @@ export const SHARE_DIMENSIONS = [
   ["contributionBoundary", "贡献边界"],
 ];
 
+const COMPLETE_NEXT_STEP = "五维证据已覆盖，下一步确认公开边界并放入完整作品集。";
+
 export const SAFE_PRIORITY_QUESTIONS = new Set([
   "先确认隐私红线：能否删除或脱敏已命中的标识，并确认公开授权？",
   "最能证明效果的一项结果是什么？请给出可查验的数值、采用或交付事实。",
@@ -18,7 +20,7 @@ export const SAFE_PRIORITY_QUESTIONS = new Set([
   "项目沉淀了什么可复用交付物？例如规则、原型、SOP、看板或评估集。",
   "哪项判断或动作由你完成，哪些结果属于团队，哪些仍未验证？",
   "哪些空泛表述可以改成具体对象、动作和证据，而不是只写负责、赋能或闭环？",
-  "五维证据已覆盖，下一步确认公开边界并放入完整作品集。",
+  COMPLETE_NEXT_STEP,
 ]);
 
 export const SAFE_QUESTION_FALLBACK = "请回到诊断页，根据当前缺口补充一项可核对证据。";
@@ -72,15 +74,18 @@ export function normalizeSafePriorityQuestion(question) {
 
 export function createSafeDiagnosticShareModel(report) {
   const totalScore = normalizeScore(report?.totalScore);
+  const dimensions = Object.fromEntries(
+    SHARE_DIMENSIONS.map(([key]) => [key, coverageOf(report, key)]),
+  );
+  const complete = totalScore === 5 && Object.values(dimensions).every((value) => value === 100)
+    && report?.privacyRisks?.length === 0 && report?.questions?.length === 0;
   return {
     version: DIAGNOSTIC_SHARE_VERSION,
     totalScore,
     level: scoreLevel(totalScore),
-    dimensions: Object.fromEntries(
-      SHARE_DIMENSIONS.map(([key]) => [key, coverageOf(report, key)]),
-    ),
+    dimensions,
     privacyRiskCount: Array.isArray(report?.privacyRisks) ? report.privacyRisks.length : 0,
-    priorityQuestion: normalizeSafePriorityQuestion(report?.questions?.[0]),
+    priorityQuestion: complete ? COMPLETE_NEXT_STEP : normalizeSafePriorityQuestion(report?.questions?.[0]),
   };
 }
 
