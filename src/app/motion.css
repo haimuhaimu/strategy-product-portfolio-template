@@ -253,6 +253,14 @@
   50% { transform: rotate(90deg) translateX(4px); opacity: 0.45; }
 }
 
+/* Editing and inserting a report changes section height. Keep the form legible
+   and stationary even when only part of it is in the viewport. */
+#instant-diagnostic {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
 /* Scroll-driven progressive enhancement. Unsupported browsers keep full opacity. */
 @supports (animation-timeline: scroll()) {
   .reading-progress {

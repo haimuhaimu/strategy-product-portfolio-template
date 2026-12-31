@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createDiagnosticExperienceUrl,
   createDiagnosticShareUrl,
@@ -20,6 +20,14 @@ export function getCurrentDiagnosticExperienceUrl() {
 export function useDiagnosticShare() {
   const [sharedResult, setSharedResult] = useState<SafeDiagnosticShareModel | null>(null);
   const [shareLinkStatus, setShareLinkStatus] = useState("复制可转发链接（不含原文）");
+  // Clipboard writes already handed to the OS cannot be revoked. Ignore late
+  // completions and cancel any pending PNG download when the draft changes.
+  const pending = useRef<AbortController | null>(null);
+  const getShareSignal = useCallback(() => {
+    pending.current ??= new AbortController();
+    return pending.current.signal;
+  }, []);
+  useEffect(() => () => pending.current?.abort(), []);
 
   useEffect(() => {
     function syncFromHash() {
@@ -42,15 +50,16 @@ export function useDiagnosticShare() {
   }, []);
 
   const copyShareLink = useCallback(async (report: unknown) => {
+    const signal = getShareSignal();
     const safeModel = createSafeDiagnosticShareModel(report);
     const shareUrl = createDiagnosticShareUrl(getCurrentDiagnosticExperienceUrl(), safeModel);
     try {
       await navigator.clipboard.writeText(shareUrl);
-      setShareLinkStatus("已复制安全链接，不含原文");
+      if (!signal.aborted) setShareLinkStatus("已复制安全链接，不含原文");
     } catch {
-      setShareLinkStatus("复制失败，请检查浏览器剪贴板权限");
+      if (!signal.aborted) setShareLinkStatus("复制失败，请检查浏览器剪贴板权限");
     }
-  }, []);
+  }, [getShareSignal]);
 
   const clearSharedResult = useCallback(() => {
     setSharedResult(null);
@@ -59,10 +68,13 @@ export function useDiagnosticShare() {
   }, []);
 
   const resetShareLinkStatus = useCallback(() => {
+    pending.current?.abort();
+    pending.current = null;
     setShareLinkStatus("复制可转发链接（不含原文）");
   }, []);
 
   return {
+    getShareSignal,
     sharedResult,
     shareLinkStatus,
     copyShareLink,

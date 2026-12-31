@@ -46,8 +46,8 @@ const RECRUITMENT_COPY = [
   },
 ];
 
-function loadDiagnosticExample(text: string) {
-  window.dispatchEvent(new CustomEvent(DIAGNOSTIC_EVENT, { detail: { text } }));
+function loadDiagnosticExample(before: string, text: string) {
+  window.dispatchEvent(new CustomEvent(DIAGNOSTIC_EVENT, { detail: { before, text } }));
   document.getElementById("instant-diagnostic")?.scrollIntoView({ block: "start" });
 }
 
@@ -103,7 +103,7 @@ export function ColdStartGrowthSections() {
                   <p className="font-mono text-[10px] font-bold tracking-[0.12em] text-[#26734d]">AFTER</p>
                   <p className="mt-2 text-sm leading-6 text-[#273f30]">{item.after}</p>
                 </div>
-                <button type="button" onClick={() => loadDiagnosticExample(item.after)} className="feedback-button mt-5 w-full border border-[#14110e] px-4 py-3 text-sm font-semibold text-[#14110e] hover:bg-[#14110e] hover:text-white">
+                <button type="button" onClick={() => loadDiagnosticExample(item.before, item.after)} className="feedback-button mt-5 w-full border border-[#14110e] px-4 py-3 text-sm font-semibold text-[#14110e] hover:bg-[#14110e] hover:text-white">
                   载入这段脱敏示例并诊断
                 </button>
               </article>
