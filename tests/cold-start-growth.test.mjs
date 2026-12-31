@@ -75,13 +75,15 @@ test("分享卡安全字段完整、五维顺序稳定且体验 URL 动态传入
   assert.match(createEvidenceShareCardSvg(reportWithPrivateText("secret"), dynamicExperienceUrl), /https:\/\/fork\.example\/my-portfolio\/#instant-diagnostic/u);
 });
 
-test("分享卡和冷启动交互不使用 fetch 或服务端接口", () => {
+test("分享卡、教学示例和决策交互不使用 fetch 或服务端接口", () => {
   const sources = [
     "src/lib/evidence-share-card.mjs",
     "src/lib/diagnostic-share.mjs",
     "src/components/diagnostic/useDiagnosticShare.ts",
     "src/components/InstantEvidenceDiagnostic.tsx",
-    "src/components/ColdStartGrowthSections.tsx",
+    "src/components/DiagnosticExamples.tsx",
+    "src/components/ImagePickDecision.tsx",
+    "src/lib/imagepick-decision.mjs",
   ].map(read).join("\n");
 
   assert.doesNotMatch(sources, /\bfetch\s*\(/u);

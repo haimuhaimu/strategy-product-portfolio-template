@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import React from "react";
 import { ClosingCTA } from "@/components/ClosingCTA";
-import { ColdStartGrowthSections } from "@/components/ColdStartGrowthSections";
+import { DiagnosticExamples } from "@/components/DiagnosticExamples";
+import { ImagePickDecision } from "@/components/ImagePickDecision";
 import { EvidenceSnapshot } from "@/components/EvidenceSnapshot";
 import { FeaturedProjectShowcase } from "@/components/FeaturedProjectShowcase";
 import { HeroOverview } from "@/components/HeroOverview";
@@ -33,29 +34,24 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
       />
       {activeTemplate === "atlas" ? (
-      <main className="home-page" data-motion-template="atlas">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8"><HeroOverview profile={profile} home={home} /></div>
-      <InstantEvidenceDiagnostic />
-      <ColdStartGrowthSections />
-      <FeaturedProjectShowcase projects={featuredProjects} />
-      <EvidenceSnapshot projects={featuredProjects} />
-      <HomeEvidenceSection home={home} />
-      <SignatureAtlasSection roadmap={getRoadmap()} starMap={getStarMap()} />
-      <ClosingCTA contact={getContact()} />
-      <aside className="border-t border-[#14110e]/15 bg-[#f8f8f3] px-4 py-5 sm:px-8" aria-label="作品集作者入口">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-sm text-[#6e5743]">
-          <p><strong className="text-[#14110e]">用你自己的 Agent，把经历变成可发布的作品集。</strong> 有材料就交给 Agent，已有文件就直接检查。</p>
-          <StaticPageLink href="/start/" className="font-semibold text-[#c92a20] underline decoration-[#c92a20]/30 underline-offset-4">开始制作我的作品集 →</StaticPageLink>
-        </div>
-      </aside>
-      </main>
+        <main className="home-page" data-motion-template="atlas">
+          {home.imagePickDecision === true && <ImagePickDecision />}
+          <div className="mx-auto max-w-7xl px-4 sm:px-8"><HeroOverview profile={profile} home={home} /></div>
+          <InstantEvidenceDiagnostic />
+          <DiagnosticExamples />
+          <FeaturedProjectShowcase projects={featuredProjects} />
+          <EvidenceSnapshot projects={featuredProjects} />
+          <HomeEvidenceSection home={home} />
+          <SignatureAtlasSection roadmap={getRoadmap()} starMap={getStarMap()} />
+          <ClosingCTA contact={getContact()} />
+        </main>
       ) : (
         <TemplateHome template={activeTemplate} data={getPortfolioData()} projects={featuredProjects} />
       )}
-      <aside className="border-t border-[#14110e]/15 bg-[#f4dfbd] px-4 py-5 sm:px-8" aria-label="社区作品集案例入口">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-sm text-[#6e5743]">
-          <p><strong className="text-[#14110e]">看看公开作品如何呈现证据与贡献边界。</strong> 当前维护者自测与社区投稿会被明确区分。</p>
-          <StaticPageLink href="/showcase/" className="font-semibold text-[#c92a20] underline decoration-[#c92a20]/30 underline-offset-4">查看社区案例 →</StaticPageLink>
+      <aside className="border-t border-[var(--template-line)] bg-[var(--template-bg)] px-4 py-5 text-[var(--template-ink)] sm:px-8" aria-label="作品集工具">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-6 text-sm font-semibold">
+          <StaticPageLink href="/start/">制作作品集</StaticPageLink>
+          <StaticPageLink href="/showcase/">查看社区案例</StaticPageLink>
         </div>
       </aside>
     </>

@@ -19,13 +19,17 @@
 [![Next.js 16.3](https://img.shields.io/badge/Next.js-16.3-000000?logo=next.js)](https://nextjs.org/)
 [![MIT License](https://img.shields.io/badge/License-MIT-d84b28.svg)](LICENSE)
 
-[查看社区案例](https://haimuhaimu.github.io/strategy-product-portfolio-template/showcase/) · [查看贡献指南](CONTRIBUTING.md) · [提交你的 Showcase](https://github.com/haimuhaimu/strategy-product-portfolio-template/issues/new?template=showcase.yml) · [给项目一个 GitHub Star](https://github.com/haimuhaimu/strategy-product-portfolio-template)
+[查看社区案例](https://haimuhaimu.github.io/strategy-product-portfolio-template/showcase/) · [查看贡献指南](CONTRIBUTING.md) · [提交你的 Showcase](https://github.com/haimuhaimu/strategy-product-portfolio-template/issues/new?template=showcase.yml) · [查看源码](https://github.com/haimuhaimu/strategy-product-portfolio-template)
 
 ## 为什么不是普通 Portfolio Template
 
 大多数 portfolio template 解决的是“如何展示”；这个项目先解决“应该展示什么、凭什么相信”。Agent 会从原始材料中精选三个案例，区分事实、个人贡献和待补充信息，再根据证据类型选择 Atlas、Growth、Systems 或 AI Workflow。它既能用于产品经理与运营求职，也能承接 AI product manager portfolio 和 product case study 的证据表达，而不是退化为换配色的个人主页。
 
 核心闭环是：`材料盘点 → 单问题追问 → 三案例精选 → 证据与隐私检查 → 模板匹配 → GitHub Pages 发布`。整个过程不要求上传材料到服务端，也不会为填满页面而编造指标、职责或结果。[查看 portfolio-story-builder Agent 工作说明 →](skills/portfolio-story-builder/)
+
+## 试一次返修决策
+
+默认 Atlas 主页的 `#imagepick-decision` 展示一个模拟案例。访客可以切换处理方式，试试同名换图，再点「凭什么？」核对 [ImagePick 的公开实现和测试](https://github.com/haimuhaimu/image-pick/tree/05172f8156f7a3c70ff3abb59e4e4065c4a1576b)。画面取自该版本的两个合成示例，V2 / V3 情节为教学改编，不会真的改图或调用模型。`npm run init` 会移除 `home.imagePickDecision`，个人站点不会默认展示这个示例。
 
 ## 先体验：同样 2 分，为什么写法不同？
 
@@ -41,7 +45,7 @@
 
 安全分享链接不使用 query、服务端 API 或外部请求。链接与 PNG 分享卡中的体验入口均在浏览器中根据当前 `origin` 和 GitHub Pages `basePath` 动态生成，因此 fork、仓库子路径和自定义域名部署都可直接使用。非法、被篡改或超长的分享载荷会被拒绝，不会回填为诊断结果。
 
-这一步不需要简历、账号或 `projects.json`。它只判断文字中的证据结构，不替代事实核验，也不会自动编造缺失结果。首页另有 3 组面向产品经理与运营的匿名 Before / After 教学案例，可以直接载入诊断区；如果希望邀请同事参与首批 20 位免费体验，也可一键复制短版、社群版或私聊版招募文案。所有新增交互均在浏览器本地完成，不调用服务端 API。
+这一步不需要简历、账号或 `projects.json`。它只判断文字中的证据结构，不替代事实核验，也不会自动编造缺失结果。首页另有 3 组面向产品经理与运营的匿名 Before / After 教学案例，可以直接载入诊断区。这些交互均在浏览器本地完成，不调用服务端 API。
 
 ## 两种完整制作方式
 

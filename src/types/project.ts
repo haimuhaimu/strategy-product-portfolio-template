@@ -51,6 +51,7 @@ export type Influence = {
 };
 export type TrainingHistory = { stage: string; period: string; trainingData: string; modelUpdate: string };
 export type HomeConfig = {
+  imagePickDecision?: boolean;
   introEyebrow: string; introTitle: string; featuredTitle: string; evidenceTitle: string; evidenceMetrics: Metric[];
 };
 export type RoadmapStage = {

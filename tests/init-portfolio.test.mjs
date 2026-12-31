@@ -18,6 +18,7 @@ async function createFixture() {
     `${JSON.stringify(
       {
         rolePreset: "product",
+        home: { imagePickDecision: true, introTitle: "保留原来的标题" },
         profile: {
           name: "你的名字",
           role: "策略产品经理",
@@ -69,6 +70,13 @@ function captureOutput() {
     value: () => value,
   };
 }
+
+test("初始化个人站时不把模板的 ImagePick 示例当作自己的项目", async () => {
+  const root = await createFixture();
+  await initializePortfolio({ root, options: { yes: true }, output: captureOutput().output });
+  const data = JSON.parse(await readFile(path.join(root, "data", "projects.json"), "utf8"));
+  assert.deepEqual(data.home, { introTitle: "保留原来的标题" });
+});
 
 test("parseArgs supports non-interactive customization", () => {
   assert.deepEqual(

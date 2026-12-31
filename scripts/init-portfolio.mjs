@@ -168,6 +168,8 @@ export async function initializePortfolio({
     readFile(cssPath, "utf8"),
   ]);
   let data = JSON.parse(dataSource);
+  // A teaching example on the template site is not the new owner's work.
+  delete data.home?.imagePickDecision;
   const preset = validatePreset(options.preset ?? data.rolePreset ?? "product");
   if (preset === "operations") {
     const presetPath = path.join(root, "data", "presets", "operations.json");

@@ -114,7 +114,7 @@ test("start / 作品集检查页的入口与 SEO 源码约束存在", () => {
   assert.doesNotMatch(start, /href="\/config\/"/u);
   assert.match(launchpad, /index: false/u);
   assert.match(header, /href="\/start\/"/u);
-  assert.match(home, /用你自己的 Agent，把经历变成可发布的作品集/u);
+  assert.match(home, /<StaticPageLink href="\/start\/"/u);
   assert.match(sitemap, /getAbsoluteUrl\("\/start\/"\)/u);
   assert.doesNotMatch(sitemap, /getAbsoluteUrl\("\/launchpad\/"\)/u);
   assert.match(robots, /launchpad\//u);

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "rolePreset": "product",
   "home": {
+    "imagePickDecision": true,
     "introEyebrow": "AI 时代的产品经理作品集",
     "introTitle": "先定义可验证的问题，再把判断沉淀为人机协作的产品能力。",
     "featuredTitle": "三个代表项目",

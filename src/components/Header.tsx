@@ -24,8 +24,8 @@ export function Header({ profile, features }: { profile: Profile; features: Feat
           <StaticPageLink href="/showcase/" className="hidden transition hover:text-[#c92a20] sm:block">案例墙</StaticPageLink>
           <StaticPageLink href="/start/" className="hidden text-xs font-semibold text-[#80654d] transition hover:text-[#c92a20] lg:block">用 Agent 制作</StaticPageLink>
           <a href={CONTRIBUTING_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#c92a20]">贡献</a>
-          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center whitespace-nowrap border border-[#14110e] bg-[#14110e] px-3 py-2 text-xs font-bold text-white transition hover:border-[#c92a20] hover:bg-[#c92a20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1437d6] sm:text-sm" aria-label="在 GitHub 为项目 Star">
-            <span aria-hidden="true">★</span>&nbsp;GitHub Star
+          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center whitespace-nowrap border border-[#14110e] bg-[#14110e] px-3 py-2 text-xs font-bold text-white transition hover:border-[#c92a20] hover:bg-[#c92a20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1437d6] sm:text-sm">
+            GitHub 源码
           </a>
         </nav>
       </div>
