@@ -1,0 +1,28 @@
+ImagePick geometric demo artwork, version 05172f8156f7a3c70ff3abb59e4e4065c4a1576b.
+https://github.com/haimuhaimu/image-pick/blob/05172f8156f7a3c70ff3abb59e4e4065c4a1576b/scripts/demo.mjs
+
+v2.png and gold.png: rereview-demo/circle-old.png and circle-new.png.
+v3.png and blue.png: handoff-demo/previous.png and current.png.
+The decision scenario is a teaching adaptation, not a real review.
+
+MIT License
+
+Copyright (c) 2026 haimuhaimu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

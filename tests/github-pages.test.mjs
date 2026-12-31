@@ -11,12 +11,16 @@ import {
   normalizeBasePath,
   withBasePath,
 } from "../src/lib/github-pages.mjs";
+import { getActiveTemplateId } from "../src/lib/templates.mjs";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
 const repository = process.env.GITHUB_REPOSITORY || "octocat/portfolio";
 const fakeBaiduVerification = "test-only-baidu-verification-token";
 const buildEnvironment = {
   ...process.env,
+  // The Pages runner has no .env.local from npm run init. Keep the simulated
+  // build in sync with the test process while honoring explicit CI overrides.
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? "",
   GITHUB_ACTIONS: "true",
   GITHUB_REPOSITORY: repository,
   NEXT_PUBLIC_BAIDU_SITE_VERIFICATION: fakeBaiduVerification,
@@ -148,15 +152,28 @@ test("simulated GitHub Pages build prefixes HTML assets and SEO URLs", () => {
   assert.match(home, new RegExp(`src="${escapedBasePath}/images/avatar-placeholder\\.svg"`, "u"));
   assert.match(home, new RegExp(`href="${escapedBasePath}/start/index\\.html"`, "u"));
   assert.match(home, new RegExp(`href="${escapedBasePath}/showcase/index\\.html"`, "u"));
-  assert.match(home, /id="instant-diagnostic"/u);
-  assert.match(home, /立即诊断证据/u);
-  assert.match(home, /内容只进入当前页面内存/u);
-  assert.match(home, /id="before-after-examples"/u);
-  assert.match(home, /匿名教学示例/u);
-  assert.match(home, /载入这段脱敏示例并诊断/u);
-  assert.match(home, /id="early-user-recruitment"/u);
-  assert.match(home, /首批 20 位产品经理 \/ 运营用户/u);
-  assert.match(home, /不上传经历，不替用户编造结果/u);
+  const portfolio = JSON.parse(readProjectFile("data/projects.json"));
+  const atlas = getActiveTemplateId(portfolio) === "atlas";
+  if (atlas) {
+    assert.match(home, /id="instant-diagnostic"/u);
+    assert.match(home, /立即诊断证据/u);
+    assert.match(home, /内容只进入当前页面内存/u);
+    assert.match(home, /id="before-after-examples"/u);
+    assert.match(home, /匿名教学示例/u);
+    assert.match(home, /载入这段脱敏示例并诊断/u);
+  }
+  assert.doesNotMatch(home, /early-user-recruitment|首批 20 位|私聊邀请版|社群版|GitHub Star/u);
+  if (atlas && portfolio.home.imagePickDecision === true) {
+    assert.match(home, /id="imagepick-decision"/u);
+    assert.match(home, /href="#instant-diagnostic"/u);
+    for (const file of ["v2", "v3", "gold", "blue"]) {
+      const asset = `/images/imagepick/${file}.png`;
+      assert.ok(existsSync(path.join(projectRoot, "out", asset)), asset);
+      if (file.startsWith("v")) assert.ok(home.includes(`src="${expectedBasePath}${asset}"`), asset);
+    }
+  } else {
+    assert.doesNotMatch(home, /id="imagepick-decision"/u);
+  }
   assert.match(start, new RegExp(`href="${escapedBasePath}/launchpad/index\\.html"`, "u"));
   assert.match(showcase, new RegExp(`<link rel="canonical" href="${escapedSiteUrl}/showcase/"`, "u"));
   assert.match(showcase, /content="index, follow"/u);
